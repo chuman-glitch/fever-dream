@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FEVER DREAM — WIP NYC 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Caveat:wght@400;700&display=swap');
+
+  :root {
+    --bg: #161412;
+    --white: #edeae2;
+    --mid: #7a7670;
+    --dim: #3a3733;
+    --border: rgba(237,234,226,0.09);
+    --accent: #c97c3a;
+    --accent2: #7b6fa0;
+    --accent3: #4a8c72;
+    --venue-bg: #c97c3a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--white); font-family: 'Courier New', monospace; overflow-x: hidden; }
+  .page { max-width: 1060px; margin: 0 auto; padding: 48px 40px 80px; }
+
+  /* HEADER */
+  .header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-bottom: 36px; }
+  .logo-area { display: flex; align-items: center; gap: 14px; }
+  .logo-img { width: 44px; height: 44px; object-fit: contain; }
+  .logo-text { display: flex; flex-direction: column; gap: 5px; }
+  .wip-wordmark { font-size: 9px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; }
+  .org-name { font-size: 8px; letter-spacing: 0.18em; color: var(--mid); text-transform: uppercase; }
+  .meta-block { text-align: right; font-size: 8.5px; line-height: 2.2; letter-spacing: 0.1em; color: var(--mid); text-transform: uppercase; }
+  .meta-block strong { color: var(--white); font-weight: 700; }
+  .rule { width: 100%; height: 1px; background: rgba(237,234,226,0.15); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    padding: 48px 0 52px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 52px;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px);
+    pointer-events: none;
+    opacity: 0;
+    animation: scanlines 5s infinite 1s;
+    z-index: 10;
+  }
+
+  @keyframes scanlines {
+    0%, 78%, 100% { opacity: 0; }
+    80% { opacity: 1; }
+    87% { opacity: 0; }
+  }
+
+  .kicker { font-size: 8px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--mid); margin-bottom: 16px; }
+
+  /* Photo cluster */
+  .photo-cluster {
+    position: absolute;
+    right: -20px; top: 10px;
+    width: 460px; height: 400px;
+    pointer-events: none;
+  }
+
+  .photo-frame {
+    position: absolute;
+    border: 3px solid var(--white);
+    overflow: hidden;
+    background: #111;
+  }
+
+  .photo-frame img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: saturate(0.88) contrast(1.06);
+  }
+
+  .photo-frame-1 { width: 210px; height: 270px; top: 0; right: 120px; transform: rotate(1.5deg); z-index: 2; }
+  .photo-frame-2 { width: 200px; height: 240px; top: 30px; right: 0; transform: rotate(-1.8deg); z-index: 1; }
+  .photo-frame-3 { width: 195px; height: 220px; bottom: 0; right: 60px; transform: rotate(-2.5deg); z-index: 3; }
+
+  /* Title */
+  .title-block { max-width: 580px; position: relative; z-index: 4; }
+
+  .title-line {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(68px, 11vw, 124px);
+    font-weight: 400;
+    line-height: 0.86;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    display: block;
+  }
+
+  .title-line.solid { color: var(--white); position: relative; }
+
+  .title-line.solid::before {
+    content: attr(data-text); position: absolute; left: 6px; top: 0;
+    color: var(--accent);
+    clip-path: polygon(0 20%, 100% 20%, 100% 42%, 0 42%);
+    opacity: 0; animation: glitch-a 5s infinite 1s;
+  }
+  .title-line.solid::after {
+    content: attr(data-text); position: absolute; left: -6px; top: 0;
+    color: var(--accent2);
+    clip-path: polygon(0 55%, 100% 55%, 100% 78%, 0 78%);
+    opacity: 0; animation: glitch-b 5s infinite 1.2s;
+  }
+
+  .glitch-ghost {
+    position: absolute; inset: 0;
+    font-family: 'Instrument Serif', serif;
+    font-size: inherit; font-weight: 400; line-height: inherit;
+    letter-spacing: inherit; text-transform: uppercase;
+    color: rgba(237,234,226,0.15);
+    animation: glitch-c 5s infinite 1.6s;
+    pointer-events: none; user-select: none;
+  }
+
+  @keyframes glitch-a {
+    0%, 78%, 100% { opacity: 0; transform: translate(0); }
+    80% { opacity: 0.9; transform: translate(-8px, 0); clip-path: polygon(0 15%, 100% 15%, 100% 38%, 0 38%); }
+    82% { opacity: 0.6; transform: translate(10px, 0); clip-path: polygon(0 22%, 100% 22%, 100% 44%, 0 44%); }
+    84% { opacity: 0.9; transform: translate(-5px, 0); clip-path: polygon(0 10%, 100% 10%, 100% 30%, 0 30%); }
+    86% { opacity: 0; }
+    88% { opacity: 0.7; transform: translate(6px, 0); clip-path: polygon(0 60%, 100% 60%, 100% 75%, 0 75%); }
+    90% { opacity: 0; }
+  }
+
+  @keyframes glitch-b {
+    0%, 78%, 100% { opacity: 0; transform: translate(0); }
+    80% { opacity: 0.7; transform: translate(10px, 0); clip-path: polygon(0 50%, 100% 50%, 100% 72%, 0 72%); }
+    82% { opacity: 0.4; transform: translate(-8px, 0); clip-path: polygon(0 58%, 100% 58%, 100% 80%, 0 80%); }
+    84% { opacity: 0.8; transform: translate(5px, 0); clip-path: polygon(0 45%, 100% 45%, 100% 65%, 0 65%); }
+    86% { opacity: 0; }
+    88% { opacity: 0.5; transform: translate(-6px, 0); clip-path: polygon(0 20%, 100% 20%, 100% 35%, 0 35%); }
+    90% { opacity: 0; }
+  }
+
+  @keyframes glitch-c {
+    0%, 78%, 100% { opacity: 0; transform: translate(0) skewX(0deg); }
+    81% { opacity: 1; transform: translate(14px, 0) skewX(-2deg); }
+    83% { opacity: 0; transform: translate(-10px, 0) skewX(1deg); }
+    85% { opacity: 0.6; transform: translate(6px, 0) skewX(-1deg); }
+    87% { opacity: 0; }
+  }
+
+  .title-line.outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(237,234,226,0.18);
+    font-style: italic;
+    margin-left: 60px;
+  }
+
+  .handdrawn-accent {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(16px, 2.2vw, 24px);
+    color: var(--accent);
+    display: inline-block;
+    margin-top: 14px;
+    transform: rotate(-1.5deg);
+    transform-origin: left center;
+  }
+
+  /* CONCEPT BAND */
+  .concept-band {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+    margin-bottom: 52px; padding-bottom: 52px; border-bottom: 1px solid var(--border);
+  }
+  @media (max-width: 640px) { .concept-band { grid-template-columns: 1fr; gap: 24px; } }
+
+  .concept-label { font-size: 8px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--mid); margin-bottom: 14px; }
+  .concept-text { font-size: 13px; line-height: 1.9; color: var(--white); font-style: italic; }
+  .concept-text em   { font-style: normal; color: var(--accent); }
+  .concept-text em.v { font-style: normal; color: var(--accent2); }
+  .concept-text em.t { font-style: normal; color: var(--accent3); }
+
+  .concept-keywords { display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; }
+  .kw   { font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; padding: 6px 12px; border: 1px solid var(--dim); color: var(--mid); }
+  .kw.a { border-color: rgba(201,124,58,0.5);  color: var(--accent); }
+  .kw.v { border-color: rgba(123,111,160,0.5); color: var(--accent2); }
+  .kw.t { border-color: rgba(74,140,114,0.5);  color: var(--accent3); }
+
+  /* THREE COLS */
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--dim); margin-bottom: 52px; }
+  @media (max-width: 680px) { .cols { grid-template-columns: 1fr; } }
+
+  .col { background: var(--bg); padding: 26px 22px; position: relative; overflow: hidden; }
+  .col-ghost { position: absolute; bottom: -10px; right: 8px; font-family: 'Instrument Serif', serif; font-size: 72px; color: rgba(237,234,226,0.03); line-height: 1; pointer-events: none; user-select: none; }
+  .col-label { font-size: 7.5px; letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 10px; }
+  .col:nth-child(1) .col-label { color: var(--accent); }
+  .col:nth-child(2) .col-label { color: var(--accent2); }
+  .col:nth-child(3) .col-label { color: var(--accent3); }
+  .col-title { font-family: 'Instrument Serif', serif; font-size: 21px; text-transform: uppercase; line-height: 1.1; margin-bottom: 12px; color: var(--white); }
+  .col-body { font-size: 12px; line-height: 1.9; color: var(--mid); }
+
+  /* SECTION LABEL */
+  .section-label { font-size: 7.5px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--mid); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* VENUE */
+  .venue-section { margin-bottom: 52px; }
+  .venue-card { background: var(--venue-bg); padding: 32px; display: grid; grid-template-columns: auto 1fr; gap: 44px; align-items: start; }
+  @media (max-width: 580px) { .venue-card { grid-template-columns: 1fr; gap: 20px; } }
+  .venue-role { font-size: 7.5px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(22,20,18,0.5); margin-bottom: 8px; }
+  .venue-name { font-family: 'Instrument Serif', serif; font-size: 24px; text-transform: uppercase; color: #161412; }
+  .venue-sub { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(22,20,18,0.6); display: block; margin-top: 7px; }
+  .venue-desc { font-size: 12px; line-height: 1.9; color: rgba(22,20,18,0.72); }
+
+  /* ARTIST */
+  .artist-section { margin-bottom: 52px; }
+  .artist-note { font-size: 12px; line-height: 1.9; color: var(--mid); padding: 20px 24px; border: 1px solid var(--border); position: relative; }
+  .artist-title { font-family: 'Instrument Serif', serif; font-size: 20px; text-transform: uppercase; color: var(--white); margin-bottom: 10px; }
+  .artist-note em { font-style: normal; color: var(--accent); }
+  .artist-hand { font-family: 'Caveat', cursive; font-size: 15px; color: var(--accent); position: absolute; bottom: -10px; right: 24px; transform: rotate(-1deg); }
+
+  /* ASK */
+  .ask { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--dim); margin-bottom: 52px; }
+  @media (max-width: 620px) { .ask { grid-template-columns: 1fr; } }
+  .ask-col { background: var(--bg); padding: 28px 24px; }
+  .ask-col.hl { background: rgba(201,124,58,0.05); border: 1px solid rgba(201,124,58,0.15); }
+  .ask-title { font-family: 'Instrument Serif', serif; font-size: 20px; text-transform: uppercase; margin-bottom: 16px; color: var(--white); }
+  .ask-col.hl .ask-title { color: var(--accent); }
+  .ask-list { list-style: none; }
+  .ask-list li { font-size: 12px; line-height: 1.9; color: var(--mid); padding-left: 18px; position: relative; }
+  .ask-list li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 9px; }
+
+  /* FOOTER */
+  .footer { border-top: 1px solid rgba(237,234,226,0.15); padding-top: 22px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
+  .footer-left { font-family: 'Instrument Serif', serif; font-size: 20px; text-transform: uppercase; color: var(--white); }
+  .footer-right { text-align: right; font-size: 8.5px; line-height: 2.1; letter-spacing: 0.1em; color: var(--mid); text-transform: uppercase; }
+  .footer-right a { color: var(--accent); text-decoration: none; }
+  .footer-right a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="logo-area">
+      <img class="logo-img" src="https://i.imgur.com/undefined.png" onerror="this.style.display='none'" alt="Nōvo logo"/>
+      <div class="logo-text">
+        <div class="wip-wordmark">Work in Progress</div>
+        <div class="org-name">by Nōvo Collective | NYC Edition</div>
+      </div>
+    </div>
+    <div class="meta-block">
+      <div>Date <strong>Friday, June 19, 2026</strong></div>
+      <div>Time <strong>9 PM – 1 AM</strong></div>
+      <div>Festival <strong>WIP NYC, June 18–21</strong></div>
+      <div>Ticketing <strong>VIP / Separate Entry</strong></div>
+    </div>
+  </div>
+  <div class="rule"></div>
+
+  <div class="hero">
+    <div class="kicker">WIP NYC 2026 — VIP Program — One Night Only</div>
+
+    <div class="photo-cluster">
+      <div class="photo-frame photo-frame-1">
+        <img src="https://raw.githubusercontent.com/chuman-glitch/fever-dream/main/8b9f691465d7211b966765a374e5acbd.jpg" alt="silver eye"/>
+      </div>
+      <div class="photo-frame photo-frame-2">
+        <img src="https://raw.githubusercontent.com/chuman-glitch/fever-dream/main/98b8b79c545627de52c7468c2c781b6f.jpg" alt="surreal flower painting"/>
+      </div>
+      <div class="photo-frame photo-frame-3">
+        <img src="https://raw.githubusercontent.com/chuman-glitch/fever-dream/main/9d26e01b83abc002718621414a20f20b.jpg" alt="fire figure"/>
+      </div>
+    </div>
+
+    <div class="title-block">
+      <span class="title-line solid" data-text="FEVER">FEVER<span class="glitch-ghost">FEVER</span></span>
+      <span class="title-line outline">DREAM</span>
+      <span class="handdrawn-accent">you don't curate a fever dream. you survive one.</span>
+    </div>
+  </div>
+
+  <div class="concept-band">
+    <div>
+      <div class="concept-label">Concept</div>
+      <div class="concept-text">
+        The lights are wrong. The music is almost familiar. Someone is making something in the corner and you're not sure if you're watching or helping. Fever Dream is WIP's late-night VIP program where studios stay open, <em>unfinished work bleeds into the room</em>, and <em class="v">participation happens before you've agreed to it</em>. One night. Limited capacity. <em class="t">You're already inside.</em>
+      </div>
+    </div>
+    <div class="concept-keywords">
+      <span class="kw a">Fever Dream</span>
+      <span class="kw v">Liminal Space</span>
+      <span class="kw">Y2K</span>
+      <span class="kw">Dreamcore</span>
+      <span class="kw a">Glitch Aesthetics</span>
+      <span class="kw">Process-Based</span>
+      <span class="kw t">Studio Access</span>
+      <span class="kw">Retro-Futurism</span>
+      <span class="kw a">Art Party</span>
+      <span class="kw v">Digital Nostalgia</span>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="col">
+      <div class="col-label">The Concept</div>
+      <div class="col-title">Inside the Unfinished</div>
+      <div class="col-body">Artists don't show finished work, they open their <span style="color:var(--accent)">process</span>. VIP guests move through active studios, live decisions, and incomplete installations. Expect the unexpected: wild ideas mid-execution, chance encounters with the work and the people making it, moments that pull you in before you realize you've <span style="color:var(--accent)">participated</span>. The night is the work. The work is never done.</div>
+      <div class="col-ghost">01</div>
+    </div>
+    <div class="col">
+      <div class="col-label">The Aesthetic</div>
+      <div class="col-title">Memory as Distortion</div>
+      <div class="col-body">Y2K artifacts, CRT monitors, holographic surfaces, liminal architecture. Think <span style="color:var(--accent2)">glitch-era surrealism</span> meets digital nostalgia, the visual language of a generation that grew up online, rendered in physical space. Come dressed like a <span style="color:var(--accent2)">memory that doesn't quite make sense</span>.</div>
+      <div class="col-ghost">02</div>
+    </div>
+    <div class="col">
+      <div class="col-label">The Experience</div>
+      <div class="col-title">Intimate by Design</div>
+      <div class="col-body">Curatorial rigor meets genuine cultural currency. Not a gallery opening. Not a club night. Something between the two, exclusive, <span style="color:var(--accent3)">press-worthy</span>, and built to be talked about. A deliberately small guest list. Collectors, artists, press, and collaborators in the same room, with genuine access to the work and the people making it. Curated for coverage; <span style="color:var(--accent3)">felt like a secret</span>.</div>
+      <div class="col-ghost">03</div>
+    </div>
+  </div>
+
+  <div class="venue-section">
+    <div class="section-label">Venue</div>
+    <div class="venue-card">
+      <div>
+        <div class="venue-role">VIP Venue</div>
+        <div class="venue-name">The Dream Needs a Floor</div>
+        <span class="venue-sub">Seeking Partnership</span>
+      </div>
+      <div class="venue-desc">
+        We are seeking a venue partner for Fever Dream, a raw, industrial, or architecturally distinctive space in NYC with natural partitions or an open floor plan suited for late-night programming and a capacity of 200–400. An office building or loft configuration works well. Co-presentation and full branding integration on offer. Venue credit prominent across all press and promotional materials.
+      </div>
+    </div>
+  </div>
+
+  <div class="artist-section">
+    <div class="section-label">Artist Program</div>
+    <div class="artist-note">
+      <div class="artist-title">The Lineup</div>
+      Fever Dream will feature a selective group of WIP NYC 2026 artists, chosen for work that is <em>process-visible</em>, spatially activated, and resonant with the Fever Dream framework. Every element of the night is curated to fit; nothing is filler. Full list available upon request.
+      <span class="artist-hand">more soon —</span>
+    </div>
+  </div>
+
+  <div class="ask">
+    <div class="ask-col">
+      <div class="ask-title">We Offer</div>
+      <ul class="ask-list">
+        <li>Co-presentation credit across all VIP programming and press materials</li>
+        <li>Access to collectors, collaborators, and press across LA, CDMX, Beijing, and NYC</li>
+        <li>Demonstrated press reach — Whitewall, Time Out, and others</li>
+        <li>Strong artist and talent programming with genuine curatorial vision</li>
+      </ul>
+    </div>
+    <div class="ask-col hl">
+      <div class="ask-title">We're Looking For</div>
+      <ul class="ask-list">
+        <li>A co-production partner to share programming and production ownership</li>
+        <li>A venue for a one-night activation, 9 PM–1 AM</li>
+        <li>A liquor sponsor aligned with art, culture, and experiential programming</li>
+        <li>A hospitality partner to elevate the guest experience</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">Nōvo Collective</div>
+    <div class="footer-right">
+      <div><a href="mailto:chuman@novocollective.org">chuman@novocollective.org</a></div>
+      <div>veryworkinprogress.com</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
